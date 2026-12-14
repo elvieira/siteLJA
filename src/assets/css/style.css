@@ -2282,14 +2282,34 @@ Community Details Page Redesign
     font-size: 14px;
 }
 
-.btn-download-action .dl-btn-left span {
+.btn-download-action .dl-btn-left .dl-btn-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.btn-download-action .dl-btn-left span,
+.btn-download-action .dl-btn-left .dl-btn-title {
     font-size: 13.5px;
     font-weight: 600;
     white-space: normal;
     overflow-wrap: anywhere;
-    line-height: 1.35;
-    display: inline-block;
+    line-height: 1.3;
+    display: block;
     max-width: 100%;
+}
+
+.btn-download-action .dl-btn-left .dl-btn-subtitle {
+    font-size: 11.5px;
+    font-weight: 500;
+    color: #94a3b8;
+    line-height: 1.3;
+    transition: color 0.25s ease;
+}
+
+.btn-download-action:hover .dl-btn-left .dl-btn-subtitle {
+    color: rgba(251, 191, 36, 0.8);
 }
 
 .btn-download-action .dl-btn-badge {

@@ -233,7 +233,14 @@
                 >
                   <div class="dl-btn-left">
                     <i :class="link.icon || 'fa fa-download'"></i>
-                    <span :title="link.label">{{ link.label }}</span>
+                    <div class="dl-btn-text">
+                      <span class="dl-btn-title">{{
+                        link.title || link.label
+                      }}</span>
+                      <span v-if="link.subtitle" class="dl-btn-subtitle">{{
+                        link.subtitle
+                      }}</span>
+                    </div>
                   </div>
                   <div
                     class="d-flex align-items-center gap-2"

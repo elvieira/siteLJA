@@ -145,6 +145,70 @@ export function buildDownloadLabel({ version, ext, arch, portable } = {}) {
   return `${prefix}${ext}${archSuffix}${portableSuffix}`;
 }
 
+const ARCH_DISPLAY_LABELS = {
+  x64: "64-bit (x64)",
+  x86_64: "x86_64",
+  amd64: "amd64",
+  arm64: "ARM64",
+  "32-bit": "32-bit",
+  universal: "Universal (Intel & Apple Silicon)",
+  intel: "Intel (x64)",
+};
+
+/**
+ * Monta título amigável e subtítulo técnico discreto para os botões de download.
+ */
+export function buildDownloadDisplay({ version, ext, arch, portable } = {}) {
+  const lowerExt = String(ext || "").toLowerCase();
+  const v = String(version || "").trim();
+  const archLabel = ARCH_DISPLAY_LABELS[arch] || arch || "";
+
+  let title = `Baixar (.${ext})`;
+  if (lowerExt === "exe") {
+    title = portable ? "Versão portátil (.exe)" : "Instalador (.exe)";
+  } else if (lowerExt === "msi") {
+    title = "Instalador MSI (.msi)";
+  } else if (lowerExt === "dmg") {
+    title = "Instalador macOS (.dmg)";
+  } else if (lowerExt === "pkg") {
+    title = "Pacote macOS (.pkg)";
+  } else if (lowerExt === "appimage") {
+    title = "AppImage (Universal)";
+  } else if (lowerExt === "deb") {
+    title = "Ubuntu / Debian";
+  } else if (lowerExt === "rpm") {
+    title = "Fedora / openSUSE";
+  } else if (lowerExt === "flatpak") {
+    title = "Flatpak";
+  } else if (lowerExt === "snap") {
+    title = "Snap";
+  } else if (lowerExt === "tar.gz" || lowerExt === "tar.xz") {
+    title = "Arquivo compactado";
+  }
+
+  const parts = [];
+  if (["deb", "rpm", "appimage", "flatpak", "snap", "tar.gz", "tar.xz"].includes(lowerExt)) {
+    parts.push(`.${ext}`);
+  }
+  if (archLabel) {
+    parts.push(
+      lowerExt === "dmg" || lowerExt === "pkg"
+        ? arch === "arm64"
+          ? "Apple Silicon (ARM64)"
+          : archLabel
+        : archLabel,
+    );
+  }
+  if (portable) parts.push("Portátil");
+  if (v) parts.push(v);
+
+  return {
+    title,
+    subtitle: parts.join(" • "),
+    label: buildDownloadLabel({ version, ext, arch, portable }),
+  };
+}
+
 /**
  * Retorna os links de download estruturados por plataforma,
  * priorizando os assets reais da release mais recente do GitHub.
@@ -176,9 +240,9 @@ export function getVersionDownloads(versionData, $t) {
     ""
   ).trim();
 
-  // Rótulo padrão: [versão].[extensão] [arquitetura]
-  const makeLabel = (assetName, ext, platform, portable = false) =>
-    buildDownloadLabel({
+  // Rótulo padrão: título amigável + subtítulo técnico discreto
+  const makeDisplay = (assetName, ext, platform, portable = false) =>
+    buildDownloadDisplay({
       version: versionTag,
       ext,
       arch: detectAssetArch(assetName) || ARCH_DEFAULTS[platform],
@@ -226,7 +290,7 @@ export function getVersionDownloads(versionData, $t) {
     // LINUX
     if (lower.endsWith(".appimage")) {
       linuxLinks.push({
-        label: makeLabel(name, "AppImage", "linux"),
+        ...makeDisplay(name, "AppImage", "linux"),
         ext: "appimage",
         arch: detectAssetArch(name) || ARCH_DEFAULTS.linux,
         icon: "fa fa-download",
@@ -235,7 +299,7 @@ export function getVersionDownloads(versionData, $t) {
       });
     } else if (lower.endsWith(".deb")) {
       linuxLinks.push({
-        label: makeLabel(name, "deb", "linux"),
+        ...makeDisplay(name, "deb", "linux"),
         ext: "deb",
         arch: detectAssetArch(name) || ARCH_DEFAULTS.linux,
         icon: "fa fa-download",
@@ -244,7 +308,7 @@ export function getVersionDownloads(versionData, $t) {
       });
     } else if (lower.endsWith(".rpm")) {
       linuxLinks.push({
-        label: makeLabel(name, "rpm", "linux"),
+        ...makeDisplay(name, "rpm", "linux"),
         ext: "rpm",
         arch: detectAssetArch(name) || ARCH_DEFAULTS.linux,
         icon: "fa fa-download",
@@ -265,7 +329,7 @@ export function getVersionDownloads(versionData, $t) {
         const arch = isUniversal ? "universal" : isArm ? "arm64" : "intel";
 
         macLinks.push({
-          label: buildDownloadLabel({ version: versionTag, ext, arch }),
+          ...buildDownloadDisplay({ version: versionTag, ext, arch }),
           ext,
           arch,
           isUniversal,
@@ -278,7 +342,7 @@ export function getVersionDownloads(versionData, $t) {
       } else if (platform === "windows") {
         const arch = detectAssetArch(name) || ARCH_DEFAULTS.windows;
         winLinks.push({
-          label: buildDownloadLabel({ version: versionTag, ext, arch }),
+          ...buildDownloadDisplay({ version: versionTag, ext, arch }),
           ext,
           arch,
           icon: "fa fa-download",
@@ -287,7 +351,7 @@ export function getVersionDownloads(versionData, $t) {
         });
       } else {
         linuxLinks.push({
-          label: makeLabel(name, ext, "linux"),
+          ...makeDisplay(name, ext, "linux"),
           ext: "tar",
           arch: detectAssetArch(name) || ARCH_DEFAULTS.linux,
           icon: "fa fa-download",
@@ -298,7 +362,7 @@ export function getVersionDownloads(versionData, $t) {
     } else if (lower.endsWith(".flatpak") || lower.endsWith(".snap")) {
       const ext = lower.endsWith(".flatpak") ? "flatpak" : "snap";
       linuxLinks.push({
-        label: makeLabel(name, ext, "linux"),
+        ...makeDisplay(name, ext, "linux"),
         ext,
         arch: detectAssetArch(name) || ARCH_DEFAULTS.linux,
         icon: "fa fa-download",
@@ -320,7 +384,7 @@ export function getVersionDownloads(versionData, $t) {
       const arch = isUniversal ? "universal" : isArm ? "arm64" : "intel";
 
       macLinks.push({
-        label: buildDownloadLabel({ version: versionTag, ext, arch }),
+        ...buildDownloadDisplay({ version: versionTag, ext, arch }),
         ext,
         arch,
         isUniversal,
@@ -337,7 +401,7 @@ export function getVersionDownloads(versionData, $t) {
       const arch = detectAssetArch(name) || ARCH_DEFAULTS.windows;
 
       winLinks.push({
-        label: buildDownloadLabel({
+        ...buildDownloadDisplay({
           version: versionTag,
           ext: "exe",
           arch,
@@ -352,7 +416,7 @@ export function getVersionDownloads(versionData, $t) {
     } else if (lower.endsWith(".msi")) {
       const arch = detectAssetArch(name) || ARCH_DEFAULTS.msi;
       winLinks.push({
-        label: buildDownloadLabel({ version: versionTag, ext: "msi", arch }),
+        ...buildDownloadDisplay({ version: versionTag, ext: "msi", arch }),
         ext: "msi",
         arch,
         icon: "fa fa-download",
