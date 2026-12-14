@@ -725,6 +725,7 @@ import {
   hexToRgba,
   getBadgeStyle,
   detectAssetArch,
+  detectAssetPlatform,
   buildDownloadLabel,
   ARCH_DEFAULTS,
 } from "@/versions";
@@ -740,7 +741,6 @@ const ASSET_EXTENSIONS = [
   ".pkg",
   ".deb",
   ".rpm",
-  ".zip",
 ];
 
 export default {
@@ -838,19 +838,25 @@ export default {
         ".json",
         ".txt",
         ".asc",
+        ".zip",
       ];
       let assets = rel.assets.filter((a) => {
         const n = (a.name || "").toLowerCase();
         return !ignoredExts.some((ext) => n.endsWith(ext));
       });
 
-      const hasDmg = assets.some((a) =>
-        (a.name || "").toLowerCase().endsWith(".dmg"),
-      );
-      if (hasDmg) {
-        assets = assets.filter(
-          (a) => !(a.name || "").toLowerCase().endsWith("-mac.zip"),
-        );
+      const hasMacInstaller = assets.some((a) => {
+        const n = (a.name || "").toLowerCase();
+        return n.endsWith(".dmg") || n.endsWith(".pkg");
+      });
+      if (hasMacInstaller) {
+        assets = assets.filter((a) => {
+          const n = (a.name || "").toLowerCase();
+          const isMacTar =
+            detectAssetPlatform(a.name) === "mac" &&
+            (n.endsWith(".tar.gz") || n.endsWith(".tar.xz"));
+          return !isMacTar;
+        });
       }
 
       const versionTag = (rel.tag_name || rel.name || "").trim();
@@ -895,17 +901,17 @@ export default {
             ext = "rpm";
             break;
           case ".tar.gz":
-            icon = "fa fa-linux";
-            ext = "tar.gz";
+          case ".tar.xz": {
+            const platform = detectAssetPlatform(a.name) || "linux";
+            icon =
+              platform === "mac"
+                ? "fa fa-apple"
+                : platform === "windows"
+                  ? "fa fa-windows"
+                  : "fa fa-linux";
+            ext = fileExt === ".tar.gz" ? "tar.gz" : "tar.xz";
             break;
-          case ".tar.xz":
-            icon = "fa fa-linux";
-            ext = "tar.xz";
-            break;
-          case ".zip":
-            icon = "fa fa-file-archive-o";
-            ext = "zip";
-            break;
+          }
         }
 
         const sizeMb = a.size
@@ -925,10 +931,9 @@ export default {
 
         let arch = detectAssetArch(a.name);
         if (!arch) {
-          if (ext === "zip") {
-            const isMac =
-              n.includes("mac") || n.includes("darwin") || n.includes("osx");
-            arch = isMac ? ARCH_DEFAULTS.mac : ARCH_DEFAULTS.windows;
+          const detectedPlatform = detectAssetPlatform(a.name);
+          if (detectedPlatform && ARCH_DEFAULTS[detectedPlatform]) {
+            arch = ARCH_DEFAULTS[detectedPlatform];
           } else {
             arch =
               ARCH_DEFAULTS[ext.toLowerCase()] || ARCH_DEFAULTS.windows;

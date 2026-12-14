@@ -86,6 +86,34 @@ export function detectAssetArch(name) {
 }
 
 /**
+ * Detecta a plataforma a partir de marcadores no nome do asset
+ * (ex.: "-mac-", "macos", "darwin", "osx", "-linux-", "-win-", "windows").
+ * Retorna "mac" | "linux" | "windows" | null.
+ */
+export function detectAssetPlatform(name) {
+  const n = String(name || "").toLowerCase();
+  if (!n) return null;
+
+  if (
+    /(^|[-_.])(mac|macos|darwin|osx)([-_.]|$)/.test(n) ||
+    n.endsWith(".app.tar.gz") ||
+    n.endsWith(".app.tar.xz")
+  ) {
+    return "mac";
+  }
+
+  if (/(^|[-_.])linux([-_.]|$)/.test(n)) {
+    return "linux";
+  }
+
+  if (/(^|[-_.])(win|win32|win64|windows)([-_.]|$)/.test(n)) {
+    return "windows";
+  }
+
+  return null;
+}
+
+/**
  * Arquitetura padrão quando o nome do asset não indica nenhuma.
  */
 export const ARCH_DEFAULTS = {
@@ -157,7 +185,7 @@ export function getVersionDownloads(versionData, $t) {
       portable,
     });
 
-  // Extensões e sufixos ignorados (metadados de update, checksums, assinaturas)
+  // Extensões e sufixos ignorados (metadados de update, checksums, assinaturas, zips)
   const IGNORED_EXTENSIONS = [
     ".blockmap",
     ".yml",
@@ -169,6 +197,7 @@ export function getVersionDownloads(versionData, $t) {
     ".asc",
     ".txt",
     ".json",
+    ".zip",
   ];
 
   // 1. Filtrar apenas assets executáveis/instaladores reais da release
@@ -224,14 +253,48 @@ export function getVersionDownloads(versionData, $t) {
       });
     } else if (lower.endsWith(".tar.gz") || lower.endsWith(".tar.xz")) {
       const ext = lower.endsWith(".tar.gz") ? "tar.gz" : "tar.xz";
-      linuxLinks.push({
-        label: makeLabel(name, ext, "linux"),
-        ext: "tar",
-        arch: detectAssetArch(name) || ARCH_DEFAULTS.linux,
-        icon: "fa fa-download",
-        size,
-        url,
-      });
+      const platform = detectAssetPlatform(name) || "linux";
+
+      if (platform === "mac") {
+        const isUniversal = lower.includes("universal");
+        const isArm =
+          !isUniversal &&
+          (lower.includes("arm64") ||
+            lower.includes("aarch64") ||
+            lower.includes("apple"));
+        const arch = isUniversal ? "universal" : isArm ? "arm64" : "intel";
+
+        macLinks.push({
+          label: buildDownloadLabel({ version: versionTag, ext, arch }),
+          ext,
+          arch,
+          isUniversal,
+          isArm,
+          isUpdateArchive: true,
+          icon: "fa fa-apple",
+          size,
+          url,
+        });
+      } else if (platform === "windows") {
+        const arch = detectAssetArch(name) || ARCH_DEFAULTS.windows;
+        winLinks.push({
+          label: buildDownloadLabel({ version: versionTag, ext, arch }),
+          ext,
+          arch,
+          icon: "fa fa-download",
+          size,
+          url,
+        });
+      } else {
+        linuxLinks.push({
+          label: makeLabel(name, ext, "linux"),
+          ext: "tar",
+          arch: detectAssetArch(name) || ARCH_DEFAULTS.linux,
+          icon: "fa fa-download",
+          size,
+          url,
+        });
+      }
     } else if (lower.endsWith(".flatpak") || lower.endsWith(".snap")) {
       const ext = lower.endsWith(".flatpak") ? "flatpak" : "snap";
       linuxLinks.push({
@@ -259,27 +322,6 @@ export function getVersionDownloads(versionData, $t) {
       macLinks.push({
         label: buildDownloadLabel({ version: versionTag, ext, arch }),
         ext,
-        arch,
-        isUniversal,
-        isArm,
-        icon: "fa fa-apple",
-        size,
-        url,
-      });
-    } else if (
-      lower.endsWith(".zip") &&
-      (lower.includes("mac") ||
-        lower.includes("darwin") ||
-        lower.includes("osx"))
-    ) {
-      const isUniversal = lower.includes("universal");
-      const isArm =
-        !isUniversal && (lower.includes("arm64") || lower.includes("aarch64"));
-      const arch = isUniversal ? "universal" : isArm ? "arm64" : "intel";
-
-      macLinks.push({
-        label: buildDownloadLabel({ version: versionTag, ext: "zip", arch }),
-        ext: "zip",
         arch,
         isUniversal,
         isArm,
@@ -317,20 +359,6 @@ export function getVersionDownloads(versionData, $t) {
         size,
         url,
       });
-    } else if (
-      lower.endsWith(".zip") &&
-      (lower.includes("win") ||
-        (!lower.includes("mac") && !lower.includes("linux")))
-    ) {
-      const arch = detectAssetArch(name) || ARCH_DEFAULTS.windows;
-      winLinks.push({
-        label: buildDownloadLabel({ version: versionTag, ext: "zip", arch }),
-        ext: "zip",
-        arch,
-        icon: "fa fa-download",
-        size,
-        url,
-      });
     }
   });
 
@@ -356,10 +384,10 @@ export function getVersionDownloads(versionData, $t) {
   }
 
   // 4. Montar card do macOS sob demanda (somente se houver pacotes macOS)
-  // Se houver .dmg ou .pkg, prioriza os instaladores oficiais e oculta os .zip (usados internamente para auto-update)
+  // Se houver .dmg ou .pkg, prioriza os instaladores oficiais e oculta pacotes de auto-update (.tar.gz / .tar.xz)
   const hasDmgOrPkg = macLinks.some((l) => l.ext === "dmg" || l.ext === "pkg");
   const filteredMacLinks = hasDmgOrPkg
-    ? macLinks.filter((l) => l.ext !== "zip")
+    ? macLinks.filter((l) => !l.isUpdateArchive)
     : macLinks;
 
   if (filteredMacLinks.length > 0) {
