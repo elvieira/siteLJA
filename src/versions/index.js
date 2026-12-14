@@ -438,11 +438,11 @@ export function getVersionDownloads(versionData, $t) {
     platforms.push({
       key: "linux",
       icon: "fa fa-linux",
-      title: t("community_versions.dl_linux_title") || "Linux (64-bit)",
+      title: t("community_versions.dl_linux_title") || "Linux",
       badge: badges.join(" • ") || "x86_64",
       desc:
         appText("dl_linux_desc") ||
-        "Ubuntu, Debian, Fedora, Arch, Linux Mint, openSUSE, RedHat e derivadas.",
+        "Compatível com as principais distribuições Linux.",
       links: linuxLinks,
     });
   }
@@ -487,7 +487,7 @@ export function getVersionDownloads(versionData, $t) {
     platforms.push({
       key: "windows",
       icon: "fa fa-windows",
-      title: t("community_versions.dl_win_title") || "Windows (64-bit)",
+      title: t("community_versions.dl_win_title") || "Windows",
       badge: "64-bit (x64)",
       desc: appText("dl_win_desc") || "Compatível com Windows 10 e Windows 11.",
       links: winLinks,

@@ -2550,11 +2550,38 @@ Community Details Page Redesign
     border-top: 1px dashed rgba(255, 255, 255, 0.08);
 }
 
+.comm-prev-dl-groups {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.comm-prev-dl-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.comm-prev-dl-group-header {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #cbd5e1;
+    letter-spacing: 0.03em;
+}
+
+.comm-prev-dl-group-header i {
+    color: #FBBF24;
+    font-size: 12px;
+}
+
 .comm-prev-dl-btn {
     display: inline-flex;
     align-items: center;
-    gap: 7px;
-    padding: 6px 12px;
+    gap: 8px;
+    padding: 7px 12px;
     border-radius: 8px;
     background: rgba(255, 255, 255, 0.04);
     border: 1px solid rgba(255, 255, 255, 0.1);
@@ -2563,6 +2590,29 @@ Community Details Page Redesign
     font-weight: 500;
     text-decoration: none;
     transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.comm-prev-dl-text {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    line-height: 1.25;
+}
+
+.comm-prev-dl-title {
+    font-size: 12.5px;
+    font-weight: 600;
+}
+
+.comm-prev-dl-sub {
+    font-size: 10.5px;
+    font-weight: 500;
+    color: #94a3b8;
+    transition: color 0.2s ease;
+}
+
+.comm-prev-dl-btn:hover .comm-prev-dl-sub {
+    color: rgba(251, 191, 36, 0.8);
 }
 
 .comm-prev-dl-btn:hover {

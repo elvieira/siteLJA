@@ -518,24 +518,45 @@
                         }}
                       </span>
                     </div>
-                    <div
-                      class="d-flex flex-wrap gap-2"
-                      style="display: flex; flex-wrap: wrap; gap: 8px"
-                    >
-                      <a
-                        v-for="(dl, dIdx) in getReleaseDownloads(rel)"
-                        :key="dIdx"
-                        :href="dl.url"
-                        target="_blank"
-                        class="comm-prev-dl-btn"
-                        :title="dl.name"
+                    <div class="comm-prev-dl-groups">
+                      <div
+                        v-for="group in getGroupedReleaseDownloads(rel)"
+                        :key="group.key"
+                        class="comm-prev-dl-group"
                       >
-                        <i :class="dl.icon"></i>
-                        <span>{{ dl.label }}</span>
-                        <span v-if="dl.size" class="comm-prev-dl-size">{{
-                          dl.size
-                        }}</span>
-                      </a>
+                        <div class="comm-prev-dl-group-header">
+                          <i :class="group.icon"></i>
+                          <span>{{ group.label }}</span>
+                        </div>
+                        <div
+                          class="d-flex flex-wrap gap-2"
+                          style="display: flex; flex-wrap: wrap; gap: 8px"
+                        >
+                          <a
+                            v-for="(dl, dIdx) in group.items"
+                            :key="dIdx"
+                            :href="dl.url"
+                            target="_blank"
+                            class="comm-prev-dl-btn"
+                            :title="dl.name"
+                          >
+                            <i :class="dl.icon"></i>
+                            <div class="comm-prev-dl-text">
+                              <span class="comm-prev-dl-title">{{
+                                dl.title || dl.label
+                              }}</span>
+                              <span
+                                v-if="dl.subtitle"
+                                class="comm-prev-dl-sub"
+                                >{{ dl.subtitle }}</span
+                              >
+                            </div>
+                            <span v-if="dl.size" class="comm-prev-dl-size">{{
+                              dl.size
+                            }}</span>
+                          </a>
+                        </div>
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -733,6 +754,7 @@ import {
   getBadgeStyle,
   detectAssetArch,
   detectAssetPlatform,
+  buildDownloadDisplay,
   buildDownloadLabel,
   ARCH_DEFAULTS,
 } from "@/versions";
@@ -868,11 +890,26 @@ export default {
 
       const versionTag = (rel.tag_name || rel.name || "").trim();
 
-      return assets.map((a) => {
+      const platformOrder = { linux: 1, mac: 2, windows: 3, other: 4 };
+      const extOrder = {
+        appimage: 1,
+        deb: 2,
+        rpm: 3,
+        dmg: 1,
+        pkg: 2,
+        exe: 1,
+        msi: 2,
+        "tar.gz": 4,
+        "tar.xz": 5,
+      };
+      const archOrder = { universal: 1, intel: 2, amd64: 2, x64: 2, x86_64: 2, arm64: 3, "32-bit": 4 };
+
+      const items = assets.map((a) => {
         const n = (a.name || "").toLowerCase();
         let icon = "fa fa-download";
         let ext = null;
         let portable = false;
+        let platformKey = "other";
 
         // Extensão reconhecida do arquivo (a mais específica primeiro)
         const fileExt = ASSET_EXTENSIONS.find((e) => n.endsWith(e));
@@ -881,35 +918,43 @@ export default {
           case ".exe":
             icon = "fa fa-windows";
             ext = "exe";
+            platformKey = "windows";
             portable = n.includes("portable");
             break;
           case ".msi":
             icon = "fa fa-windows";
             ext = "msi";
+            platformKey = "windows";
             break;
           case ".dmg":
             icon = "fa fa-apple";
             ext = "dmg";
+            platformKey = "mac";
             break;
           case ".pkg":
             icon = "fa fa-apple";
             ext = "pkg";
+            platformKey = "mac";
             break;
           case ".appimage":
             icon = "fa fa-linux";
             ext = "AppImage";
+            platformKey = "linux";
             break;
           case ".deb":
             icon = "fa fa-linux";
             ext = "deb";
+            platformKey = "linux";
             break;
           case ".rpm":
             icon = "fa fa-linux";
             ext = "rpm";
+            platformKey = "linux";
             break;
           case ".tar.gz":
           case ".tar.xz": {
             const platform = detectAssetPlatform(a.name) || "linux";
+            platformKey = platform;
             icon =
               platform === "mac"
                 ? "fa fa-apple"
@@ -933,6 +978,10 @@ export default {
             label: a.name,
             icon,
             size: sizeMb,
+            _platformOrder: platformOrder.other,
+            _extOrder: 99,
+            _archOrder: 99,
+            _portableOrder: 0,
           };
         }
 
@@ -947,19 +996,52 @@ export default {
           }
         }
 
+        const display = buildDownloadDisplay({
+          ext,
+          arch,
+          portable,
+        });
+
         return {
           url: a.browser_download_url,
           name: a.name,
-          label: buildDownloadLabel({
-            version: versionTag,
-            ext,
-            arch,
-            portable,
-          }),
+          ...display,
+          platformKey,
           icon,
           size: sizeMb,
+          _platformOrder: platformOrder[platformKey] || platformOrder.other,
+          _extOrder: extOrder[ext.toLowerCase()] || 99,
+          _archOrder: archOrder[arch] || 99,
+          _portableOrder: portable ? 1 : 0,
         };
       });
+
+      return items.sort(
+        (a, b) =>
+          a._platformOrder - b._platformOrder ||
+          a._extOrder - b._extOrder ||
+          a._portableOrder - b._portableOrder ||
+          a._archOrder - b._archOrder,
+      );
+    },
+    getGroupedReleaseDownloads(rel) {
+      const items = this.getReleaseDownloads(rel);
+      if (!items.length) return [];
+
+      const groups = [
+        { key: "linux", label: "Linux", icon: "fa fa-linux", items: [] },
+        { key: "mac", label: "macOS", icon: "fa fa-apple", items: [] },
+        { key: "windows", label: "Windows", icon: "fa fa-windows", items: [] },
+        { key: "other", label: "Outros", icon: "fa fa-download", items: [] },
+      ];
+      const byKey = Object.fromEntries(groups.map((g) => [g.key, g]));
+
+      items.forEach((item) => {
+        const target = byKey[item.platformKey] || byKey.other;
+        target.items.push(item);
+      });
+
+      return groups.filter((g) => g.items.length > 0);
     },
     async fetchVersionDetails() {
       this.loading = true;
