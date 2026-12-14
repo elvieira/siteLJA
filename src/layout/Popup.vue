@@ -1,7 +1,14 @@
 <template>
   <div v-if="showModal" class="popup-overlay" @click.self="closeModal">
     <div class="popup-box">
-      <button class="close-btn" @click="closeModal">×</button>
+      <button
+        type="button"
+        class="close-btn"
+        aria-label="Fechar"
+        @click="closeModal"
+      >
+        <i class="fa fa-times"></i>
+      </button>
 
       <template v-if="isLivePeriod">
         <img src="@/assets/imgs/live.png" />
@@ -21,6 +28,7 @@
         <div class="popup-content">
           <img
             src="https://upload.wikimedia.org/wikipedia/commons/a/a5/Instagram_icon.png"
+            alt="Instagram"
             class="insta-logo"
           />
 
@@ -101,22 +109,26 @@ export default {
 .popup-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.75);
+  background: rgba(11, 17, 32, 0.8);
   display: flex;
   align-items: center;
   justify-content: center;
   z-index: 99999;
-  backdrop-filter: blur(5px);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  padding: 16px;
 }
 
 .popup-box {
   width: 420px;
-  max-width: 92%;
-  background: #131b2f;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  max-width: 100%;
+  background: rgba(15, 23, 42, 0.96);
+  border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 20px;
   overflow: hidden;
-  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
   position: relative;
   animation: pop 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
@@ -135,63 +147,71 @@ export default {
 .close-btn {
   position: absolute;
   top: 14px;
-  right: 18px;
-  border: none;
-  background: rgba(255, 255, 255, 0.05);
+  right: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.08);
   border-radius: 50%;
-  width: 32px;
-  height: 32px;
-  font-size: 22px;
+  width: 34px;
+  height: 34px;
+  font-size: 14px;
   line-height: 1;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  color: #a5a5b1;
-  transition: all 0.2s ease;
+  color: #cbd5e1;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
   z-index: 2;
 }
 
 .close-btn:hover {
-  background: rgba(255, 255, 255, 0.1);
-  color: white;
+  background: rgba(239, 68, 68, 0.85);
+  border-color: rgba(239, 68, 68, 0.9);
+  color: #ffffff;
 }
 
 .popup-header {
-  padding: 30px 20px 20px;
+  padding: 22px 54px 18px;
   text-align: center;
-  background: rgba(255, 255, 255, 0.02);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  background: rgba(255, 255, 255, 0.03);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .popup-header h3 {
-  color: white;
+  color: #f8fafc;
   margin: 0;
-  font-size: 22px;
+  font-size: 18px;
   font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
 }
 
 .popup-content {
-  padding: 30px;
+  padding: 28px 28px 32px;
   text-align: center;
 }
 
 .insta-logo {
-  width: 70px;
-  margin-bottom: 20px;
-  filter: drop-shadow(0 4px 10px rgba(225, 48, 108, 0.3));
+  width: 68px;
+  margin-bottom: 18px;
+  filter: drop-shadow(0 4px 12px rgba(225, 48, 108, 0.35));
 }
 
 .popup-content h3 {
   color: #fbbf24;
   font-size: 20px;
-  margin-bottom: 10px;
+  font-weight: 700;
+  margin-bottom: 8px;
 }
 
 .popup-content p {
-  color: #a5a5b1;
-  margin-bottom: 25px;
+  color: #94a3b8;
+  margin-bottom: 24px;
   font-size: 15px;
+  line-height: 1.6;
 }
 
 .follow-btn {
@@ -204,12 +224,12 @@ export default {
     #cc2366 75%,
     #bc1888 100%
   );
-  color: white;
+  color: #ffffff;
   text-decoration: none;
-  padding: 14px 35px;
-  border-radius: 999px;
-  font-weight: bold;
-  font-size: 16px;
+  padding: 13px 32px;
+  border-radius: 9999px;
+  font-weight: 600;
+  font-size: 15px;
   transition:
     transform 0.2s ease,
     box-shadow 0.2s ease;
@@ -219,6 +239,6 @@ export default {
 .follow-btn:hover {
   transform: translateY(-2px);
   box-shadow: 0 6px 20px rgba(220, 39, 67, 0.6);
-  color: white;
+  color: #ffffff;
 }
 </style>
