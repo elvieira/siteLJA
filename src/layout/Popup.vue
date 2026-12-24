@@ -1,48 +1,95 @@
 <template>
   <div v-if="showModal" class="popup-overlay" @click.self="closeModal">
-    <div class="popup-box">
+    <div class="popup-box" role="dialog" aria-modal="true" aria-labelledby="popup-title">
+      <div class="popup-glow" aria-hidden="true"></div>
+
       <button
         type="button"
         class="close-btn"
         aria-label="Fechar"
         @click="closeModal"
       >
-        <i class="fa fa-times"></i>
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M18 6 6 18" />
+          <path d="m6 6 12 12" />
+        </svg>
       </button>
 
       <template v-if="isLivePeriod">
-        <img src="@/assets/imgs/live.png" />
+        <img src="@/assets/imgs/live.png" alt="Live Louvor JA" class="live-banner" />
         <div class="popup-content">
-          Acesse a live em:
-          <a href="/live" @click="closeModal" class="text-white">
+          <p class="popup-desc">Acesse a live em:</p>
+          <a href="/live" @click="closeModal" class="follow-btn">
             louvorja.com.br/live
           </a>
         </div>
       </template>
 
       <template v-else>
-        <div class="popup-header">
-          <h3>📸 Já conhece nosso Instagram?</h3>
-        </div>
-
         <div class="popup-content">
-          <img
-            src="https://upload.wikimedia.org/wikipedia/commons/a/a5/Instagram_icon.png"
-            alt="Instagram"
-            class="insta-logo"
-          />
+          <div class="insta-badge" aria-hidden="true">
+            <svg
+              width="30"
+              height="30"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.9"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+              <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+            </svg>
+          </div>
 
-          <h3>@louvorja.app</h3>
+          <h3 id="popup-title" class="popup-title">Já conhece nosso Instagram?</h3>
 
-          <p>Siga nossa página, curta e compartilhe.</p>
+          <span class="insta-handle">@louvorja.app</span>
 
-          <router-link
-            :to="{ name: 'instagram' }"
-            target="_blank"
-            class="follow-btn"
-          >
-            Seguir no Instagram
-          </router-link>
+          <p class="popup-desc">
+            Siga nossa página, curta e compartilhe novidades do Louvor JA.
+          </p>
+
+          <div class="popup-actions">
+            <router-link
+              :to="{ name: 'instagram' }"
+              target="_blank"
+              class="follow-btn"
+              @click="closeModal"
+            >
+              <span>Seguir no Instagram</span>
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M7 17 17 7" />
+                <path d="M7 7h10v10" />
+              </svg>
+            </router-link>
+
+            <button type="button" class="dismiss-btn" @click="closeModal">
+              Agora não
+            </button>
+          </div>
         </div>
       </template>
     </div>
@@ -109,37 +156,53 @@ export default {
 .popup-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(11, 17, 32, 0.8);
+  background: rgba(6, 10, 20, 0.78);
   display: flex;
   align-items: center;
   justify-content: center;
   z-index: 99999;
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   padding: 16px;
 }
 
 .popup-box {
-  width: 420px;
+  width: 390px;
   max-width: 100%;
-  background: rgba(15, 23, 42, 0.96);
+  background: linear-gradient(180deg, rgba(20, 29, 50, 0.98) 0%, rgba(13, 19, 34, 0.99) 100%);
   border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 20px;
+  border-radius: 22px;
   overflow: hidden;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.6),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
   position: relative;
-  animation: pop 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  animation: pop 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.popup-glow {
+  position: absolute;
+  top: -70px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 240px;
+  height: 150px;
+  background: radial-gradient(
+    circle,
+    rgba(225, 48, 108, 0.22) 0%,
+    rgba(247, 119, 55, 0.1) 45%,
+    transparent 75%
+  );
+  pointer-events: none;
 }
 
 @keyframes pop {
   from {
-    transform: scale(0.9);
+    transform: translateY(8px) scale(0.96);
     opacity: 0;
   }
   to {
-    transform: scale(1);
+    transform: translateY(0) scale(1);
     opacity: 1;
   }
 }
@@ -148,97 +211,161 @@ export default {
   position: absolute;
   top: 14px;
   right: 14px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.05);
   border-radius: 50%;
-  width: 34px;
-  height: 34px;
-  font-size: 14px;
-  line-height: 1;
+  width: 32px;
+  height: 32px;
+  padding: 0;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  color: #cbd5e1;
+  color: #94a3b8;
   transition:
     background-color 0.2s ease,
     border-color 0.2s ease,
-    color 0.2s ease;
+    color 0.2s ease,
+    transform 0.2s ease;
   z-index: 2;
 }
 
 .close-btn:hover {
-  background: rgba(239, 68, 68, 0.85);
-  border-color: rgba(239, 68, 68, 0.9);
-  color: #ffffff;
-}
-
-.popup-header {
-  padding: 22px 54px 18px;
-  text-align: center;
-  background: rgba(255, 255, 255, 0.03);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-.popup-header h3 {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.24);
   color: #f8fafc;
-  margin: 0;
-  font-size: 18px;
-  font-weight: 700;
-  line-height: 1.3;
-  letter-spacing: -0.02em;
+  transform: scale(1.05);
+}
+
+.live-banner {
+  width: 100%;
+  display: block;
 }
 
 .popup-content {
-  padding: 28px 28px 32px;
+  position: relative;
+  z-index: 1;
+  padding: 36px 28px 26px;
   text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
-.insta-logo {
-  width: 68px;
+.insta-badge {
+  width: 60px;
+  height: 60px;
+  border-radius: 18px;
+  background: linear-gradient(
+    135deg,
+    #f58529 0%,
+    #dd2a7b 50%,
+    #8134af 85%,
+    #515bd4 100%
+  );
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   margin-bottom: 18px;
-  filter: drop-shadow(0 4px 12px rgba(225, 48, 108, 0.35));
+  box-shadow:
+    0 10px 24px rgba(221, 42, 123, 0.32),
+    inset 0 1px 1px rgba(255, 255, 255, 0.35);
 }
 
-.popup-content h3 {
-  color: #fbbf24;
+.popup-title {
+  color: #f8fafc;
   font-size: 20px;
   font-weight: 700;
-  margin-bottom: 8px;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  margin: 0 0 10px;
 }
 
-.popup-content p {
+.insta-handle {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: 9999px;
+  background: rgba(251, 191, 36, 0.1);
+  border: 1px solid rgba(251, 191, 36, 0.22);
+  color: #fbbf24;
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  margin-bottom: 14px;
+}
+
+.popup-desc {
   color: #94a3b8;
-  margin-bottom: 24px;
-  font-size: 15px;
-  line-height: 1.6;
+  font-size: 14.5px;
+  line-height: 1.55;
+  max-width: 290px;
+  margin: 0 0 24px;
+}
+
+.popup-actions {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
 
 .follow-btn {
-  display: inline-block;
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
   background: linear-gradient(
-    45deg,
+    90deg,
     #f09433 0%,
     #e6683c 25%,
-    #dc2743 50%,
-    #cc2366 75%,
+    #dc2743 55%,
+    #cc2366 80%,
     #bc1888 100%
   );
   color: #ffffff;
   text-decoration: none;
-  padding: 13px 32px;
-  border-radius: 9999px;
+  padding: 12px 20px;
+  border-radius: 12px;
   font-weight: 600;
-  font-size: 15px;
+  font-size: 14.5px;
+  box-shadow:
+    0 6px 18px rgba(220, 39, 67, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
   transition:
     transform 0.2s ease,
-    box-shadow 0.2s ease;
-  box-shadow: 0 4px 15px rgba(220, 39, 67, 0.4);
+    box-shadow 0.2s ease,
+    filter 0.2s ease;
 }
 
 .follow-btn:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(220, 39, 67, 0.6);
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+  box-shadow:
+    0 10px 24px rgba(220, 39, 67, 0.38),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28);
   color: #ffffff;
+}
+
+.dismiss-btn {
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-radius: 10px;
+  padding: 9px 16px;
+  color: #64748b;
+  font-size: 13.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.dismiss-btn:hover {
+  color: #cbd5e1;
+  background: rgba(255, 255, 255, 0.04);
 }
 </style>
