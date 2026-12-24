@@ -1996,11 +1996,12 @@ Download Page Redesign (Phase 5)
     background: radial-gradient(circle at center right, #1E293B 0%, #0B1120 100%);
     position: relative;
     z-index: 1;
+    padding-top: 140px;
 }
 
 .sys-req {
     background: rgba(255, 255, 255, 0.03);
-    border: 1px solid rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.06);
     padding: 25px;
     border-radius: 20px;
 }
@@ -2011,8 +2012,22 @@ Download Page Redesign (Phase 5)
 }
 
 .sys-req .req-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
     font-size: 15px;
+    line-height: 1.5;
     color: #cbd5e1;
+    margin-bottom: 12px;
+}
+
+.sys-req .req-item:last-child {
+    margin-bottom: 0;
+}
+
+.sys-req .req-item i {
+    margin-top: 4px;
+    flex-shrink: 0;
 }
 
 .dl-card {
@@ -2095,6 +2110,36 @@ Download Page Redesign (Phase 5)
     padding-left: 20px;
 }
 
+.dl-title-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 5px;
+}
+
+.dl-title-row h4 {
+    margin: 0;
+}
+
+.dl-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 9px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    background: rgba(251, 191, 36, 0.14);
+    border: 1px solid rgba(251, 191, 36, 0.3);
+    color: #fbbf24;
+}
+
+.dl-card.dl-recommended {
+    border-color: rgba(251, 191, 36, 0.28);
+    background: rgba(251, 191, 36, 0.04);
+}
+
 .dl-info h4 {
     margin: 0 0 5px 0;
     font-size: 20px;
@@ -2108,8 +2153,10 @@ Download Page Redesign (Phase 5)
 }
 
 .dl-action {
-    font-size: 24px;
-    color: rgba(255, 255, 255, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(255, 255, 255, 0.45);
     transition: all 0.3s ease;
 }
 

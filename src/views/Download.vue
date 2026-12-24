@@ -1,7 +1,7 @@
 <template>
   <section class="download-page spad set-bg">
     <div class="container text-white">
-      <div class="row align-items-end">
+      <div class="row align-items-center">
         <!-- Left Column: Info -->
         <div class="col-lg-6 mb-5 mb-lg-0">
           <div class="section-title text-left">
@@ -11,17 +11,17 @@
           <p class="mb-5 lead">{{ $t("download.description") }}</p>
 
           <div class="sys-req">
-            <h5>
-              <i class="fa fa-info-circle text-warning mr-2"></i>
-              {{ $t("download.requirements_title") }}
+            <h5 class="d-flex align-items-center gap-2">
+              <i class="fa fa-info-circle text-warning"></i>
+              <span>{{ $t("download.requirements_title") }}</span>
             </h5>
-            <ul class="list-unstyled mt-4">
+            <ul class="list-unstyled mt-4 mb-0">
               <li
                 v-for="(req, index) in $tm('download.requirements')"
                 :key="index"
-                class="mb-3 req-item"
+                class="req-item"
               >
-                <i class="fa fa-check text-success mr-3"></i>
+                <i class="fa fa-check text-success"></i>
                 <span v-html="req"></span>
               </li>
             </ul>
@@ -29,23 +29,30 @@
         </div>
 
         <!-- Right Column: Download Cards -->
-        <div class="col-lg-6 pl-lg-5">
+        <div class="col-lg-6 ps-lg-5">
           <div class="download-cards">
             <!-- Windows PT -->
             <a
               href="https://api.louvorja.com.br/pt/download"
               target="_blank"
-              class="dl-card"
+              :class="['dl-card', { 'dl-recommended': lang === 'pt' }]"
             >
               <div class="dl-icon">
                 <i class="fa fa-windows"></i>
               </div>
               <div class="dl-info">
-                <h4>{{ $t("download.button.pt") }}</h4>
+                <div class="dl-title-row">
+                  <h4>{{ $t("download.button.pt") }}</h4>
+                  <span v-if="lang === 'pt'" class="dl-badge">Recomendado</span>
+                </div>
                 <p>{{ $t("download.button.pt_desc") }}</p>
               </div>
-              <div class="dl-action">
-                <i class="fa fa-download"></i>
+              <div class="dl-action" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="7 10 12 15 17 10" />
+                  <line x1="12" x2="12" y1="15" y2="3" />
+                </svg>
               </div>
             </a>
 
@@ -53,17 +60,24 @@
             <a
               href="https://api.louvorja.com.br/es/download"
               target="_blank"
-              class="dl-card"
+              :class="['dl-card', { 'dl-recommended': lang === 'es' }]"
             >
               <div class="dl-icon">
                 <i class="fa fa-windows"></i>
               </div>
               <div class="dl-info">
-                <h4>{{ $t("download.button.es") }}</h4>
+                <div class="dl-title-row">
+                  <h4>{{ $t("download.button.es") }}</h4>
+                  <span v-if="lang === 'es'" class="dl-badge">Recomendado</span>
+                </div>
                 <p>{{ $t("download.button.es_desc") }}</p>
               </div>
-              <div class="dl-action">
-                <i class="fa fa-download"></i>
+              <div class="dl-action" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="7 10 12 15 17 10" />
+                  <line x1="12" x2="12" y1="15" y2="3" />
+                </svg>
               </div>
             </a>
 
@@ -80,8 +94,11 @@
                 <h4>{{ $t("download.button.app") }}</h4>
                 <p>{{ $t("download.button.app_desc") }}</p>
               </div>
-              <div class="dl-action">
-                <i class="fa fa-external-link"></i>
+              <div class="dl-action" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M7 17 17 7" />
+                  <path d="M7 7h10v10" />
+                </svg>
               </div>
             </a>
 
@@ -98,8 +115,11 @@
                 <h4>{{ $t("download.button.community") }}</h4>
                 <p>{{ $t("download.button.community_desc") }}</p>
               </div>
-              <div class="dl-action">
-                <i class="fa fa-arrow-right"></i>
+              <div class="dl-action" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 12h14" />
+                  <path d="m12 5 7 7-7 7" />
+                </svg>
               </div>
             </router-link>
           </div>
