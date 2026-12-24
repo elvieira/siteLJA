@@ -676,9 +676,23 @@
                 type="button"
                 class="comm-lightbox-close"
                 @click="closeLightbox"
+                aria-label="Fechar"
                 title="Fechar (Esc)"
               >
-                <i class="fa fa-times"></i>
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M18 6 6 18" />
+                  <path d="m6 6 12 12" />
+                </svg>
               </button>
 
               <!-- Botão Foto Anterior -->
@@ -687,9 +701,22 @@
                 type="button"
                 class="comm-lightbox-nav prev"
                 @click.stop="prevLightbox"
+                aria-label="Foto anterior"
                 title="Foto anterior (Seta esquerda)"
               >
-                <i class="fa fa-chevron-left"></i>
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m15 18-6-6 6-6" />
+                </svg>
               </button>
 
               <!-- Conteúdo da Imagem Expandida -->
@@ -713,9 +740,22 @@
                 type="button"
                 class="comm-lightbox-nav next"
                 @click.stop="nextLightbox"
+                aria-label="Próxima foto"
                 title="Próxima foto (Seta direita)"
               >
-                <i class="fa fa-chevron-right"></i>
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m9 18 6-6-6-6" />
+                </svg>
               </button>
             </div>
           </transition>

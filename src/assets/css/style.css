@@ -2789,45 +2789,48 @@ Community Details Page Redesign
     position: absolute;
     top: 20px;
     right: 20px;
-    width: 36px;
-    height: 36px;
+    width: 40px;
+    height: 40px;
+    padding: 0;
     border-radius: 50%;
     background: rgba(255, 255, 255, 0.08);
-    border: 1px solid rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.14);
     color: #cbd5e1;
-    font-size: 15px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
-    z-index: 1000000;
-}
-
-.comm-lightbox-close:hover {
-    background: rgba(239, 68, 68, 0.85);
-    border-color: rgba(239, 68, 68, 0.9);
-    color: #ffffff;
-}
-
-.comm-lightbox-nav {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 38px;
-    height: 38px;
-    border-radius: 50%;
-    background: rgba(15, 23, 42, 0.7);
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    color: #cbd5e1;
-    font-size: 14px;
     display: flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
-    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+    z-index: 1000000;
+}
+
+.comm-lightbox-close:hover {
+    background: rgba(255, 255, 255, 0.16);
+    border-color: rgba(255, 255, 255, 0.3);
+    color: #ffffff;
+    transform: scale(1.05);
+}
+
+.comm-lightbox-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border-radius: 50%;
+    background: rgba(15, 23, 42, 0.65);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    color: #e2e8f0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
     z-index: 1000000;
 }
 
@@ -2840,9 +2843,10 @@ Community Details Page Redesign
 }
 
 .comm-lightbox-nav:hover {
-    background: #FBBF24;
-    color: #0f172a;
-    border-color: #FBBF24;
+    background: rgba(255, 255, 255, 0.16);
+    border-color: rgba(255, 255, 255, 0.3);
+    color: #ffffff;
+    transform: translateY(-50%) scale(1.06);
 }
 
 .comm-lightbox-caption {
@@ -2858,25 +2862,23 @@ Community Details Page Redesign
 
 @media (max-width: 768px) {
     .comm-lightbox-nav {
-        width: 32px;
-        height: 32px;
-        font-size: 12px;
+        width: 36px;
+        height: 36px;
     }
 
     .comm-lightbox-nav.prev {
-        left: 8px;
+        left: 10px;
     }
 
     .comm-lightbox-nav.next {
-        right: 8px;
+        right: 10px;
     }
 
     .comm-lightbox-close {
         top: 12px;
         right: 12px;
-        width: 32px;
-        height: 32px;
-        font-size: 13px;
+        width: 36px;
+        height: 36px;
     }
 }
 
