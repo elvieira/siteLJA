@@ -896,7 +896,14 @@ export default {
     border-color 0.2s ease,
     color 0.2s ease;
   z-index: 10;
-  margin: 0 16px;
+  margin: 0 12px;
+}
+
+@media (min-width: 992px) and (max-width: 1400px) {
+  .hero-slider .hs-item {
+    padding-left: 64px;
+    padding-right: 64px;
+  }
 }
 
 .hero-slider .carousel__prev:hover,

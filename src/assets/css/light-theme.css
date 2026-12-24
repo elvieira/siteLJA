@@ -96,6 +96,10 @@ html[data-theme="light"] .lang-toggle span {
   color: #475569;
 }
 
+html[data-theme="light"] .lang-toggle span:hover {
+  color: #0f172a;
+}
+
 html[data-theme="light"] .lang-toggle span.active {
   color: #0f172a;
 }
@@ -116,10 +120,36 @@ html[data-theme="light"] .theme-toggle-btn:hover {
   color: #d97706 !important;
 }
 
-@media (max-width: 991px) {
+html[data-theme="light"] .more-menu-btn {
+  color: #334155 !important;
+}
+
+html[data-theme="light"] .more-menu-btn:hover,
+html[data-theme="light"] .more-menu-btn.open {
+  color: #0f172a !important;
+  background: rgba(15, 23, 42, 0.06) !important;
+}
+
+html[data-theme="light"] .more-menu-btn.active {
+  color: #0f172a !important;
+  background: #fbbf24 !important;
+}
+
+html[data-theme="light"] .more-dropdown {
+  background: rgba(255, 255, 255, 0.96) !important;
+  border-color: rgba(15, 23, 42, 0.1) !important;
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.12) !important;
+}
+
+@media (max-width: 680px) {
   html[data-theme="light"] .main-menu.mobile-open {
     background: rgba(255, 255, 255, 0.96);
     border-color: rgba(15, 23, 42, 0.1);
+    box-shadow: 0 18px 40px rgba(15, 23, 42, 0.12);
+  }
+
+  html[data-theme="light"] .nav-controls-group {
+    border-top-color: rgba(15, 23, 42, 0.08);
   }
 }
 
@@ -250,6 +280,12 @@ html[data-theme="light"] .hero-slider .carousel__next:hover {
   background: #ffffff;
   border-color: rgba(15, 23, 42, 0.25);
   color: #0f172a;
+}
+
+html[data-theme="light"] .hero-slider .carousel__prev:hover .carousel__icon,
+html[data-theme="light"] .hero-slider .carousel__next:hover .carousel__icon {
+  fill: #0f172a !important;
+  color: #0f172a !important;
 }
 
 html[data-theme="light"] .hero-slider .carousel__pagination button {
