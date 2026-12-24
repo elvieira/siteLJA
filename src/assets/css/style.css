@@ -531,22 +531,26 @@ How section
 
 .how-item .hi-icon {
     position: relative;
-    width: 57px;
-    height: 57px;
-    border-radius: 50%;
-    background: #FBBF24;
-    margin-bottom: 25px;
+    width: 56px;
+    height: 56px;
+    border-radius: 16px;
+    background: rgba(251, 191, 36, 0.14);
+    border: 1px solid rgba(251, 191, 36, 0.28);
+    color: #FBBF24;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 24px;
 }
 
 .how-item .hi-icon img,
 .how-item .hi-icon i {
-    position: absolute;
-    right: -8px;
-    bottom: 0;
+    position: static;
 }
 
 .how-item .hi-icon i {
-    font-size: 40px;
+    font-size: 24px;
+    line-height: 1;
 }
 
 .how-item h4 {

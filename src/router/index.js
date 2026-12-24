@@ -1,18 +1,19 @@
 import { createRouter, createWebHistory } from "vue-router";
 import Home from "@/views/Home.vue";
-import About from "@/views/About.vue";
-import Download from "@/views/Download.vue";
-import Live from "@/views/Live.vue";
-import Contact from "@/views/Contact.vue";
-import Donation from "@/views/Donation.vue";
-import Community from "@/views/Community.vue";
-import CommunityDetails from "@/views/CommunityDetails.vue";
-import Dev from "@/views/Dev.vue";
-import Help from "@/views/Help.vue";
-import HelpItem from "@/views/HelpItem.vue";
-import FAQ from "@/views/FAQ.vue";
-import Version from "@/views/Version.vue";
-import NotFound from "@/views/NotFound.vue";
+
+const About = () => import("@/views/About.vue");
+const Download = () => import("@/views/Download.vue");
+const Live = () => import("@/views/Live.vue");
+const Contact = () => import("@/views/Contact.vue");
+const Donation = () => import("@/views/Donation.vue");
+const Community = () => import("@/views/Community.vue");
+const CommunityDetails = () => import("@/views/CommunityDetails.vue");
+const Dev = () => import("@/views/Dev.vue");
+const Help = () => import("@/views/Help.vue");
+const HelpItem = () => import("@/views/HelpItem.vue");
+const FAQ = () => import("@/views/FAQ.vue");
+const Version = () => import("@/views/Version.vue");
+const NotFound = () => import("@/views/NotFound.vue");
 
 const routes = [
   {

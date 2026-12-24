@@ -96,10 +96,14 @@
           </router-link>
           <div class="copyright">
             {{ $t("footer.texts[0]") }}
-            <br /><b>{{ $t("footer.texts[1]") }}:</b>
-            {{ version ?? "..." }}
-            <br /><b>{{ $t("footer.texts[2]") }}:</b>
-            {{ db_version ?? "..." }}
+            <template v-if="version">
+              <br /><b>{{ $t("footer.texts[1]") }}:</b>
+              {{ version }}
+            </template>
+            <template v-if="db_version">
+              <br /><b>{{ $t("footer.texts[2]") }}:</b>
+              {{ db_version }}
+            </template>
           </div>
           <div class="social-links">
             <a

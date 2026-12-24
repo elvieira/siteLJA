@@ -168,29 +168,33 @@ export default {
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  background: rgba(15, 23, 42, 0.7);
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(15, 23, 42, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.14);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
-  color: #f8fafc;
+  color: #e2e8f0;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: all 0.25s ease;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
   z-index: 10;
   margin: 0 16px;
 }
 
 .hero-slider .carousel__prev:hover,
 .hero-slider .carousel__next:hover {
-  background: #FBBF24;
-  border-color: #FBBF24;
-  color: #0f172a;
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.3);
+  color: #ffffff;
 }
 
 .hero-slider .carousel__prev:hover .carousel__icon,
 .hero-slider .carousel__next:hover .carousel__icon {
-  fill: #0f172a;
+  fill: #ffffff;
 }
 
 .carousel__icon {
@@ -231,9 +235,11 @@ export default {
 }
 
 .hero-slider .hs-text h2 {
-  overflow-wrap: break-word;
+  font-size: clamp(2.1rem, 4.1vw, 3.6rem);
+  line-height: 1.08;
+  overflow-wrap: normal;
   word-break: normal;
-  hyphens: manual;
+  hyphens: none;
 }
 
 /* Solução para telas menores e dispositivos móveis (evita sobrepor o texto e vazamento) */
