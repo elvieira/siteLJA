@@ -4,7 +4,20 @@
       <!-- Back Navigation & Title -->
       <div class="help-item-header mb-4">
         <router-link :to="{ name: 'help' }" class="help-back-link mb-3">
-          <i class="fa fa-arrow-left"></i>
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="m12 19-7-7 7-7" />
+            <path d="M19 12H5" />
+          </svg>
           <span>{{ $t("help.link_back") }}</span>
         </router-link>
         <div class="section-title text-left mb-0">
@@ -48,10 +61,23 @@
                 <span v-html="item.value" />
                 <router-link
                   v-if="item.link"
-                  class="help-inline-link ml-2"
+                  class="help-inline-link ms-2"
                   :to="{ name: 'help-item', params: { slug: item.link } }"
                 >
-                  <i class="fa fa-external-link"></i>
+                  <svg
+                    width="14"
+                    height="14"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M7 17 17 7" />
+                    <path d="M7 7h10v10" />
+                  </svg>
                   <span>{{ $t("help.link_more") }}</span>
                 </router-link>
               </p>

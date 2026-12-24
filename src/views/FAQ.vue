@@ -37,7 +37,21 @@
                     <i class="fa fa-angle-right faq-item-bullet"></i>
                     <span class="faq-item-title">{{ item.title }}</span>
                   </div>
-                  <i class="fa fa-arrow-right faq-item-arrow"></i>
+                  <svg
+                    class="faq-item-arrow"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M5 12h14" />
+                    <path d="m12 5 7 7-7 7" />
+                  </svg>
                 </router-link>
               </li>
             </ul>
@@ -57,7 +71,20 @@
             <router-link :to="{ name: 'help' }" class="btn-faq-help-full">
               <i class="fa fa-book"></i>
               <span>{{ $t("faq.help_cta_btn") }}</span>
-              <i class="fa fa-arrow-right"></i>
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M5 12h14" />
+                <path d="m12 5 7 7-7 7" />
+              </svg>
             </router-link>
           </div>
         </div>
