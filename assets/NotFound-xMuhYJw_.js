@@ -1,0 +1,1 @@
+import{N as n}from"./NotFound-BVk-mF-g.js";import{_ as t,i as e,f as s,o as c}from"./index-Dfr3na3y.js";const r={name:"NotFoundPage",components:{NotFoundComponent:n},computed:{lang(){return this.$i18n.locale}}};function a(p,m,u,_,d,f){const o=s("NotFoundComponent");return c(),e(o)}const N=t(r,[["render",a]]);export{N as default};
