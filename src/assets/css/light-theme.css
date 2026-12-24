@@ -1,0 +1,533 @@
+/* ==========================================
+   Light Theme Overrides (html[data-theme="light"])
+   ========================================== */
+
+html[data-theme="light"] body {
+  background-color: #f8fafc;
+  color: #334155;
+}
+
+html[data-theme="light"] .text-white,
+html[data-theme="light"] .text-white h1,
+html[data-theme="light"] .text-white h2,
+html[data-theme="light"] .text-white h3,
+html[data-theme="light"] .text-white h4,
+html[data-theme="light"] .text-white h5,
+html[data-theme="light"] .text-white h6 {
+  color: #0f172a !important;
+}
+
+html[data-theme="light"] .text-white b,
+html[data-theme="light"] .text-white strong,
+html[data-theme="light"] .help-article-list li b,
+html[data-theme="light"] .help-article-list li strong,
+html[data-theme="light"] .comm-changelog-item b,
+html[data-theme="light"] .comm-changelog-item strong {
+  color: #0f172a !important;
+}
+
+html[data-theme="light"] .text-white p,
+html[data-theme="light"] .text-white li,
+html[data-theme="light"] .text-white span,
+html[data-theme="light"] .text-white a,
+html[data-theme="light"] .text-muted-custom {
+  color: #334155 !important;
+}
+
+html[data-theme="light"] .text-white .site-btn,
+html[data-theme="light"] .text-white .site-btn span,
+html[data-theme="light"] .text-white .hero-btn-primary,
+html[data-theme="light"] .text-white .hero-btn-primary span,
+html[data-theme="light"] .text-white .btn-donate-paypal,
+html[data-theme="light"] .text-white .btn-donate-paypal span,
+html[data-theme="light"] .text-white .comm-card-rec-ribbon,
+html[data-theme="light"] .text-white .comm-card-rec-ribbon span,
+html[data-theme="light"] .text-white .text-logo span,
+html[data-theme="light"] .text-white .main-menu li a.router-link-active {
+  color: #0f172a !important;
+}
+
+html[data-theme="light"] .text-white .btn-donate-paypal,
+html[data-theme="light"] .text-white .btn-donate-paypal span {
+  color: #ffffff !important;
+}
+
+html[data-theme="light"] .text-warning {
+  color: #d97706 !important;
+}
+
+html[data-theme="light"] .section-title h2,
+html[data-theme="light"] h2,
+html[data-theme="light"] h4 {
+  color: #0f172a;
+}
+
+/* Header / Topbar */
+html[data-theme="light"] .header-section {
+  background: rgba(255, 255, 255, 0.88);
+  border-color: rgba(15, 23, 42, 0.08);
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+}
+
+html[data-theme="light"] .text-logo {
+  color: #0f172a;
+}
+
+html[data-theme="light"] .main-menu li a {
+  color: #334155;
+}
+
+html[data-theme="light"] .main-menu li a:hover {
+  color: #0f172a;
+  background: rgba(15, 23, 42, 0.05);
+}
+
+html[data-theme="light"] .main-menu li a.router-link-active {
+  color: #0f172a;
+  background: #fbbf24;
+}
+
+html[data-theme="light"] .lang-toggle {
+  background: rgba(15, 23, 42, 0.05);
+  border-color: rgba(15, 23, 42, 0.12);
+}
+
+html[data-theme="light"] .lang-toggle span {
+  color: #475569;
+}
+
+html[data-theme="light"] .lang-toggle span.active {
+  color: #0f172a;
+}
+
+html[data-theme="light"] .mobile-menu-btn span {
+  background: #0f172a;
+}
+
+html[data-theme="light"] .theme-toggle-btn {
+  background: rgba(15, 23, 42, 0.06) !important;
+  border-color: rgba(15, 23, 42, 0.16) !important;
+  color: #334155 !important;
+}
+
+html[data-theme="light"] .theme-toggle-btn:hover {
+  background: rgba(15, 23, 42, 0.12) !important;
+  border-color: rgba(15, 23, 42, 0.28) !important;
+  color: #d97706 !important;
+}
+
+@media (max-width: 991px) {
+  html[data-theme="light"] .main-menu.mobile-open {
+    background: rgba(255, 255, 255, 0.96);
+    border-color: rgba(15, 23, 42, 0.1);
+  }
+}
+
+/* Hero & Carousel */
+html[data-theme="light"] .hero-slider {
+  background: linear-gradient(160deg, #f8fafc 0%, #eff6ff 55%, #f1f5f9 100%);
+}
+
+html[data-theme="light"] .hero-bg-grid {
+  background-image: radial-gradient(rgba(15, 23, 42, 0.11) 1px, transparent 1px);
+}
+
+html[data-theme="light"] .hero-bg-glow--amber {
+  background: rgba(251, 191, 36, 0.18);
+}
+
+html[data-theme="light"] .hero-bg-glow--blue {
+  background: rgba(56, 189, 248, 0.16);
+}
+
+html[data-theme="light"] .hero-slider .hs-text h2 {
+  color: #0f172a;
+}
+
+html[data-theme="light"] .hero-slider .hs-text h2 span {
+  color: #d97706;
+}
+
+html[data-theme="light"] .hero-slider .hs-text p {
+  color: #475569;
+}
+
+html[data-theme="light"] .hero-eyebrow {
+  background: rgba(217, 119, 6, 0.1);
+  border-color: rgba(217, 119, 6, 0.25);
+  color: #b45309;
+}
+
+html[data-theme="light"] .hero-eyebrow--blue {
+  background: rgba(2, 132, 199, 0.1);
+  border-color: rgba(2, 132, 199, 0.25);
+  color: #0369a1;
+}
+
+html[data-theme="light"] .hero-eyebrow--purple {
+  background: rgba(126, 34, 206, 0.1);
+  border-color: rgba(126, 34, 206, 0.24);
+  color: #7e22ce;
+}
+
+html[data-theme="light"] .hero-slider .hs-item .hero-btn-secondary {
+  background: rgba(15, 23, 42, 0.05);
+  border-color: rgba(15, 23, 42, 0.16);
+  color: #0f172a;
+}
+
+html[data-theme="light"] .hero-slider .hs-item .hero-btn-secondary:hover {
+  background: rgba(15, 23, 42, 0.1);
+  border-color: rgba(15, 23, 42, 0.28);
+  color: #0f172a;
+}
+
+html[data-theme="light"] .showcase-window {
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.18);
+  border-color: rgba(15, 23, 42, 0.14);
+}
+
+html[data-theme="light"] .showcase-tab {
+  background: rgba(15, 23, 42, 0.05);
+  border-color: rgba(15, 23, 42, 0.12);
+  color: #475569;
+}
+
+html[data-theme="light"] .showcase-tab:hover {
+  background: rgba(15, 23, 42, 0.1);
+  color: #0f172a;
+}
+
+html[data-theme="light"] .showcase-tab.active {
+  background: rgba(217, 119, 6, 0.12);
+  border-color: rgba(217, 119, 6, 0.35);
+  color: #b45309;
+}
+
+html[data-theme="light"] .showcase-tab--purple.active {
+  background: rgba(126, 34, 206, 0.12);
+  border-color: rgba(126, 34, 206, 0.35);
+  color: #7e22ce;
+}
+
+html[data-theme="light"] .donation-showcase-card {
+  background: #ffffff;
+  border-color: rgba(15, 23, 42, 0.1);
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.08);
+}
+
+html[data-theme="light"] .donation-showcase-header,
+html[data-theme="light"] .donation-showcase-footer {
+  border-color: rgba(15, 23, 42, 0.08);
+}
+
+html[data-theme="light"] .donation-showcase-header h4,
+html[data-theme="light"] .donation-highlight-item strong {
+  color: #0f172a;
+}
+
+html[data-theme="light"] .donation-showcase-header span,
+html[data-theme="light"] .hero-slider .hs-item .donation-highlight-item p {
+  color: #475569;
+}
+
+html[data-theme="light"] .ds-pill {
+  background: rgba(15, 23, 42, 0.05);
+  border-color: rgba(15, 23, 42, 0.1);
+  color: #334155;
+}
+
+html[data-theme="light"] .hero-slider .carousel__prev,
+html[data-theme="light"] .hero-slider .carousel__next {
+  background: rgba(255, 255, 255, 0.85);
+  border-color: rgba(15, 23, 42, 0.12);
+  color: #334155;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+}
+
+html[data-theme="light"] .hero-slider .carousel__prev:hover,
+html[data-theme="light"] .hero-slider .carousel__next:hover {
+  background: #ffffff;
+  border-color: rgba(15, 23, 42, 0.25);
+  color: #0f172a;
+}
+
+html[data-theme="light"] .hero-slider .carousel__pagination button {
+  background: #0f172a;
+}
+
+/* Home Sections */
+html[data-theme="light"] .intro-section,
+html[data-theme="light"] .concept-section {
+  background-color: #ffffff;
+}
+
+html[data-theme="light"] .intro-section p,
+html[data-theme="light"] .concept-section p,
+html[data-theme="light"] .how-item p {
+  color: #475569;
+}
+
+html[data-theme="light"] .how-section,
+html[data-theme="light"] .community-highlight-section {
+  background: #f1f5f9;
+}
+
+html[data-theme="light"] .how-item {
+  background: #ffffff;
+  border-color: rgba(15, 23, 42, 0.08);
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04);
+}
+
+html[data-theme="light"] .how-item .hi-icon {
+  color: #b45309;
+}
+
+html[data-theme="light"] .concept-item h5,
+html[data-theme="light"] .how-item h4 {
+  color: #0f172a;
+}
+
+/* Subpage Backgrounds & Cards */
+html[data-theme="light"] .download-page,
+html[data-theme="light"] .community-page,
+html[data-theme="light"] .community-details-page,
+html[data-theme="light"] .help-section,
+html[data-theme="light"] .help-item-section,
+html[data-theme="light"] .faq-section,
+html[data-theme="light"] .contact-section,
+html[data-theme="light"] .donation-section,
+html[data-theme="light"] .about-section,
+html[data-theme="light"] .version-section {
+  background: #f8fafc;
+}
+
+html[data-theme="light"] .sys-req,
+html[data-theme="light"] .dl-card,
+html[data-theme="light"] .comm-card,
+html[data-theme="light"] .contact-card,
+html[data-theme="light"] .help-card,
+html[data-theme="light"] .help-article-card,
+html[data-theme="light"] .help-sidebar-card,
+html[data-theme="light"] .faq-list-card,
+html[data-theme="light"] .faq-sidebar-cta,
+html[data-theme="light"] .donation-card,
+html[data-theme="light"] .comm-feature-card,
+html[data-theme="light"] .comm-changelog-item {
+  background: #ffffff;
+  border-color: rgba(15, 23, 42, 0.09);
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+}
+
+html[data-theme="light"] .dl-info h4,
+html[data-theme="light"] .help-card-title-wrap h4,
+html[data-theme="light"] .faq-list-header h5,
+html[data-theme="light"] .faq-cta-header h5,
+html[data-theme="light"] .donation-card-body h4 {
+  color: #0f172a;
+}
+
+html[data-theme="light"] .dl-info p,
+html[data-theme="light"] .sys-req .req-item,
+html[data-theme="light"] .faq-item-title,
+html[data-theme="light"] .faq-cta-text,
+html[data-theme="light"] .donation-desc,
+html[data-theme="light"] .help-link-item {
+  color: #475569;
+}
+
+html[data-theme="light"] .dl-action {
+  color: rgba(15, 23, 42, 0.45);
+}
+
+html[data-theme="light"] .btn-download-action {
+  background: #f8fafc;
+  border-color: rgba(15, 23, 42, 0.1);
+  color: #0f172a !important;
+}
+
+html[data-theme="light"] .btn-download-action:hover {
+  background: #f1f5f9;
+  border-color: rgba(217, 119, 6, 0.45);
+}
+
+html[data-theme="light"] .btn-download-action--recommended {
+  background: rgba(251, 191, 36, 0.12);
+  border-color: rgba(217, 119, 6, 0.35);
+}
+
+html[data-theme="light"] .dl-btn-title {
+  color: #0f172a !important;
+}
+
+html[data-theme="light"] .dl-btn-subtitle {
+  color: #64748b !important;
+}
+
+html[data-theme="light"] .dl-btn-badge {
+  background: rgba(15, 23, 42, 0.07);
+  color: #334155 !important;
+}
+
+html[data-theme="light"] .comm-card--recommended {
+  border-color: rgba(217, 119, 6, 0.45);
+  background: linear-gradient(180deg, rgba(251, 191, 36, 0.08) 0%, #ffffff 100%);
+}
+
+html[data-theme="light"] .comm-req-table th {
+  background: rgba(15, 23, 42, 0.04);
+  color: #475569 !important;
+}
+
+html[data-theme="light"] .comm-req-table td,
+html[data-theme="light"] .comm-req-table td b,
+html[data-theme="light"] .comm-req-table td strong {
+  color: #334155 !important;
+  border-color: rgba(15, 23, 42, 0.08);
+}
+
+html[data-theme="light"] .comm-req-table td:first-child,
+html[data-theme="light"] .comm-req-table td:first-child b,
+html[data-theme="light"] .comm-req-table td:first-child strong {
+  color: #0f172a !important;
+}
+
+html[data-theme="light"] .comm-req-table td.text-warning,
+html[data-theme="light"] .comm-req-table td .text-warning {
+  color: #b45309 !important;
+}
+
+html[data-theme="light"] .comm-prev-release-dls {
+  border-color: rgba(15, 23, 42, 0.08);
+}
+
+html[data-theme="light"] .comm-prev-dl-group-header {
+  color: #0f172a !important;
+}
+
+html[data-theme="light"] .comm-prev-dl-btn {
+  background: #f8fafc !important;
+  border: 1px solid rgba(15, 23, 42, 0.12) !important;
+  color: #0f172a !important;
+}
+
+html[data-theme="light"] .comm-prev-dl-btn:hover {
+  background: #f1f5f9 !important;
+  border-color: rgba(217, 119, 6, 0.45) !important;
+}
+
+html[data-theme="light"] .comm-prev-dl-title {
+  color: #0f172a !important;
+}
+
+html[data-theme="light"] .comm-prev-dl-sub {
+  color: #64748b !important;
+}
+
+html[data-theme="light"] .comm-prev-dl-size,
+html[data-theme="light"] .comm-prev-dl-badge {
+  background: rgba(15, 23, 42, 0.07) !important;
+  color: #334155 !important;
+}
+
+html[data-theme="light"] .help-article-card kbd,
+html[data-theme="light"] .comm-changelog-item code {
+  background: rgba(15, 23, 42, 0.08) !important;
+  color: #0f172a !important;
+  border: 1px solid rgba(15, 23, 42, 0.14);
+}
+
+html[data-theme="light"] .help-link-item {
+  background: rgba(15, 23, 42, 0.03);
+  border-color: rgba(15, 23, 42, 0.08);
+  color: #334155 !important;
+}
+
+html[data-theme="light"] .help-link-item:hover {
+  background: rgba(251, 191, 36, 0.12);
+  border-color: rgba(217, 119, 6, 0.35);
+  color: #0f172a !important;
+}
+
+html[data-theme="light"] .platform-pill,
+html[data-theme="light"] .help-count-badge,
+html[data-theme="light"] .btn-all-topics {
+  background: rgba(15, 23, 42, 0.05);
+  border-color: rgba(15, 23, 42, 0.1);
+  color: #334155;
+}
+
+html[data-theme="light"] .btn-all-topics:hover {
+  background: rgba(217, 119, 6, 0.12);
+  border-color: rgba(217, 119, 6, 0.35);
+  color: #b45309;
+}
+
+html[data-theme="light"] .help-back-link {
+  color: #475569;
+}
+
+html[data-theme="light"] .help-back-link:hover {
+  color: #0f172a;
+}
+
+/* Footer */
+html[data-theme="light"] .footer-section {
+  background: #f1f5f9;
+  border-top: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+html[data-theme="light"] .footer-widget h2 {
+  color: #0f172a;
+}
+
+html[data-theme="light"] .footer-widget ul li a,
+html[data-theme="light"] .copyright {
+  color: #475569;
+}
+
+html[data-theme="light"] .footer-widget ul li a:hover {
+  color: #0f172a;
+}
+
+html[data-theme="light"] .social-links a {
+  background: rgba(15, 23, 42, 0.06);
+  color: #334155;
+}
+
+html[data-theme="light"] .social-links a:hover {
+  background: #fbbf24;
+  color: #0f172a;
+}
+
+/* Popup Modal */
+html[data-theme="light"] .popup-box {
+  background: #ffffff;
+  border-color: rgba(15, 23, 42, 0.1);
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.18);
+}
+
+html[data-theme="light"] .popup-title {
+  color: #0f172a;
+}
+
+html[data-theme="light"] .popup-desc {
+  color: #475569;
+}
+
+html[data-theme="light"] .insta-handle {
+  color: #b45309;
+  background: rgba(217, 119, 6, 0.1);
+  border-color: rgba(217, 119, 6, 0.25);
+}
+
+html[data-theme="light"] .close-btn {
+  background: rgba(15, 23, 42, 0.05);
+  border-color: rgba(15, 23, 42, 0.12);
+  color: #475569;
+}
+
+html[data-theme="light"] .close-btn:hover {
+  background: rgba(15, 23, 42, 0.1);
+  color: #0f172a;
+}

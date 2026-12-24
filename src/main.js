@@ -12,6 +12,7 @@ import "bootstrap";
 
 import "./assets/css/font-awesome.min.css";
 import "./assets/css/style.css";
+import "./assets/css/light-theme.css";
 
 import "./assets/css/slicknav.css";
 import "./assets/js/jquery.slicknav.js";
