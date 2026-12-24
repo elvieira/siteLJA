@@ -7,11 +7,6 @@
     rel="stylesheet"
   />
 
-  <!-- Page Preloder -->
-  <div id="preloder">
-    <div class="loader"></div>
-  </div>
-
   <Header />
   <Popup />
 
@@ -49,9 +44,6 @@ export default {
       window.history.replaceState({}, "", url.toString());
       localStorage.setItem("lang", lang);
     }
-
-    $(".loader").fadeOut();
-    $("#preloder").delay(400).fadeOut("slow");
 
     $(".set-bg").each(function () {
       var bg = $(this).data("setbg");

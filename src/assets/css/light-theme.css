@@ -2,6 +2,7 @@
    Light Theme Overrides (html[data-theme="light"])
    ========================================== */
 
+html[data-theme="light"],
 html[data-theme="light"] body {
   background-color: #f8fafc;
   color: #334155;
