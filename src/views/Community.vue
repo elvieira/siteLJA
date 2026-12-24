@@ -46,7 +46,10 @@
                 />
               </router-link>
 
-              <div class="d-flex align-items-center justify-content-between mb-3">
+              <router-link
+                :to="{ name: 'community-details', params: { slug: v.slug } }"
+                class="d-flex align-items-center justify-content-between mb-3 text-decoration-none"
+              >
                 <div class="version-logo">
                   <div class="text-logo p-0" style="font-size: 18px;">
                     {{ $t("logo.text-normal") }}
@@ -60,7 +63,7 @@
                   </span>
                 </div>
                 <span class="help-count-badge">{{ v.versionTag }}</span>
-              </div>
+              </router-link>
 
               <!-- Subtitle & Short Desc -->
               <h6 class="text-warning mb-2" style="font-size: 13.5px;">
@@ -90,7 +93,20 @@
                 class="btn-all-topics"
               >
                 <span>{{ $t("community.btn_repo") }}</span>
-                <i class="fa fa-arrow-right"></i>
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M5 12h14" />
+                  <path d="m12 5 7 7-7 7" />
+                </svg>
               </router-link>
             </div>
           </div>

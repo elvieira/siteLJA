@@ -2183,6 +2183,10 @@ Community Page & Codename Badges
     z-index: 1;
 }
 
+.community-page {
+    padding-top: 140px;
+}
+
 .version-logo {
     display: flex;
     align-items: center;
@@ -2211,8 +2215,13 @@ Community Page & Codename Badges
 }
 
 .comm-version-card:hover {
+    transform: translateY(-4px);
     border-color: var(--ver-color-35, rgba(251, 191, 36, 0.35));
     box-shadow: 0 12px 30px rgba(var(--ver-color-rgb, 251, 191, 36), 0.18);
+}
+
+.comm-version-card:hover .comm-card-cover img {
+    transform: scale(1.04);
 }
 
 .platform-pill {
@@ -3809,8 +3818,14 @@ Help Topic Detail Page (/ajuda/:slug)
     transition: all 0.25s ease;
 }
 
-.btn-all-topics i {
+.btn-all-topics i,
+.btn-all-topics svg {
     font-size: 14px;
+    transition: transform 0.2s ease;
+}
+
+.btn-all-topics:hover svg {
+    transform: translateX(3px);
 }
 
 .btn-all-topics:hover {
