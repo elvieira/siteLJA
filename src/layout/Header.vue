@@ -155,13 +155,13 @@ export default {
     return {
       isMobileMenuOpen: false,
       isMoreOpen: false,
-      theme: "dark",
+      theme: "light",
       viewportWidth: typeof window !== "undefined" ? window.innerWidth : 1440,
     };
   },
   mounted() {
     const saved = localStorage.getItem("theme");
-    this.theme = saved === "light" ? "light" : "dark";
+    this.theme = saved === "dark" ? "dark" : "light";
     this.applyTheme();
 
     window.addEventListener("resize", this.onResize, { passive: true });

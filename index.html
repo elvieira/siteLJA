@@ -38,6 +38,12 @@
   </script>
 
 
+  <script>
+    if (localStorage.getItem('theme') !== 'dark') {
+      document.documentElement.setAttribute('data-theme', 'light');
+    }
+  </script>
+
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-180796079"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
